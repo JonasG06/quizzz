@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz App</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-lg p-6 sm:p-8 max-w-2xl w-full">
+      <header class="mb-6 text-center">
+        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Quiz App</h1>
+        <p class="text-gray-600 mt-1">
+          Testa dina kunskaper – få direkt feedback
+        </p>
+      </header>
+
+      <!-- Startvy -->
+      <section id="view-start" class="space-y-4">
+        <div
+          class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-blue-800"
+        >
+          <p class="text-sm">
+            Du får en fråga i taget. Välj ett av fyra alternativ och tryck sedan
+            på <strong>Nästa</strong>.
+          </p>
+        </div>
+        <button
+          id="btn-start"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+        >
+          Starta Quiz
+        </button>
+      </section>
+
+      <!-- Quizvy -->
+      <section id="view-quiz" class="hidden">
+        <div class="flex items-center justify-between mb-4">
+          <div id="question-number" class="text-sm text-gray-600">
+            Fråga 1 av 12
+          </div>
+          <div id="score-pill" class="text-sm font-medium text-gray-700">
+            Poäng: 0
+          </div>
+        </div>
+
+        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+          <div
+            id="progress-bar"
+            class="h-2 rounded-full bg-blue-600"
+            style="width: 0%"
+          ></div>
+        </div>
+
+        <div
+          id="question-category"
+          class="text-xs uppercase tracking-wide text-gray-500 mb-2"
+        >
+          Kategori
+        </div>
+        <h2
+          id="question-text"
+          class="text-lg sm:text-xl font-semibold text-gray-900 mb-4"
+        >
+          Här kommer frågan…
+        </h2>
+
+        <div id="options" class="grid grid-cols-1 gap-3"></div>
+
+        <button
+          id="btn-next"
+          disabled
+          class="mt-6 w-full bg-gray-300 text-gray-600 cursor-not-allowed font-semibold py-3 px-6 rounded-lg"
+        >
+          Nästa
+        </button>
+      </section>
+
+      <!-- Resultatvy -->
+      <section id="view-result" class="hidden text-center">
+        <h2 class="text-2xl font-bold text-gray-900">Resultat</h2>
+        <p id="final-score" class="mt-2 text-gray-700">
+          Du fick 0/0 rätt (0%).
+        </p>
+        <p id="final-feedback" class="mt-2 text-gray-700">Bra jobbat!</p>
+        <button
+          id="btn-restart"
+          class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+        >
+          Starta om
+        </button>
+      </section>
+
+      <footer class="mt-8 text-center text-xs text-gray-400">
+        Mitt fantastiska Quiz
+      </footer>
+
+      <script type="module" src="./src/main.js"></script>
+    </div>
+  </body>
+</html>
